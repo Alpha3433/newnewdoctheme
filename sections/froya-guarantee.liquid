@@ -1,13 +1,58 @@
 {% comment %}
-  Money-back guarantee panel – icon, heading, text, links and the optional tinted background are editable.
+  Money-back guarantee panel – badge, heading, text, links and the optional tinted background are editable.
   Used twice on the landing page (with and without the background).
+  The badge is drawn here (SVG): a solid seal in the button colour with white text. The ring text is split
+  along the top and bottom (the last word goes on the bottom), and the centre text is split into a large
+  number and a small unit ("60-DAY" gives 60 over DAY). An uploaded Badge image replaces it.
 {% endcomment %}
 <section class="shopify-section section"{% if section.settings.anchor %} data-anchor="guarantee"{% endif %} id="shopify-section-{{ section.id }}-guarantee"><section class="s-guarantee">
 <div class="s-guarantee__top{% if section.settings.background %} s-guarantee__top--background{% endif %}">
     <div class="s-guarantee__top s-guarantee__container"><div class="s-guarantee__image">
+      {%- if section.settings.image != blank -%}
       <picture>
-        {%- render 'froya-image', image: section.settings.image, fallback: 'https://froyaorganics.com/cdn/shop/files/guarantee-icon.png', alt: section.settings.title, width: 247, height: 267 -%}
-      </picture></div><div class="s-guarantee__content"><div class="s-guarantee__title">
+        {%- render 'froya-image', image: section.settings.image, alt: section.settings.title, width: 247, height: 267 -%}
+      </picture>
+      {%- else -%}
+      {%- liquid
+        assign badge_id = 'guarantee-badge-' | append: section.id
+        assign badge_label = section.settings.badge_center | append: ' ' | append: section.settings.badge_ring | strip | downcase | capitalize
+        assign badge_centre = section.settings.badge_center | replace: '-', ' ' | split: ' '
+        assign badge_num = badge_centre | first
+        assign badge_unit = badge_centre | slice: 1, 8 | join: ' '
+        assign badge_words = section.settings.badge_ring | replace: '-', ' ' | split: ' '
+        assign badge_top = section.settings.badge_ring
+        assign badge_bottom = ''
+        if badge_words.size > 1
+          assign badge_top_count = badge_words.size | minus: 1
+          assign badge_top = badge_words | slice: 0, badge_top_count | join: ' '
+          assign badge_bottom = badge_words | last
+        endif
+      -%}
+      <svg class="s-guarantee__badge" width="100%" viewBox="0 0 200 200" role="img" aria-label="{{ badge_label | escape }}" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <path id="{{ badge_id }}-top" d="M 31,100 A 69,69 0 0,1 169,100"/>
+          <path id="{{ badge_id }}-bottom" d="M 16,100 A 84,84 0 0,0 184,100"/>
+          <path id="{{ badge_id }}-star" d="M0,-7 L1.65,-2.27 L6.66,-2.16 L2.67,0.87 L4.11,5.66 L0,2.8 L-4.11,5.66 L-2.67,0.87 L-6.66,-2.16 L-1.65,-2.27 Z"/>
+        </defs>
+        <circle cx="100" cy="100" r="98" style="fill: var(--brand-cta, #c05516)"/>
+        {%- if badge_top != blank -%}
+        <text style="fill: #fff" font-size="21" font-weight="800" letter-spacing="1.5"><textPath href="#{{ badge_id }}-top" startOffset="50%" text-anchor="middle">{{ badge_top | escape }}</textPath></text>
+        {%- endif -%}
+        {%- if badge_bottom != blank -%}
+        <text style="fill: #fff" font-size="21" font-weight="800" letter-spacing="1.5"><textPath href="#{{ badge_id }}-bottom" startOffset="50%" text-anchor="middle">{{ badge_bottom | escape }}</textPath></text>
+        {%- endif -%}
+        <use href="#{{ badge_id }}-star" x="23" y="101" style="fill: #fff"/><use href="#{{ badge_id }}-star" x="177" y="101" style="fill: #fff"/>
+        <circle cx="100" cy="100" r="50" fill="none" stroke="#fff" stroke-width="3"/>
+        {%- if badge_unit != blank -%}
+        <rect x="70" y="113" width="60" height="26" style="fill: var(--brand-cta, #c05516)"/>
+        <text x="100" y="110" text-anchor="middle" style="fill: #fff" font-size="46" font-weight="800">{{ badge_num | escape }}</text>
+        <text x="100" y="134" text-anchor="middle" style="fill: #fff" font-size="19" font-weight="800" letter-spacing="1">{{ badge_unit | escape }}</text>
+        {%- elsif badge_num != blank -%}
+        <text x="100" y="115" text-anchor="middle" style="fill: #fff" font-size="42" font-weight="800">{{ badge_num | escape }}</text>
+        {%- endif -%}
+      </svg>
+      {%- endif -%}
+      </div><div class="s-guarantee__content"><div class="s-guarantee__title">
               <p>{{ section.settings.title }}</p>
             </div><div class="s-guarantee__text">{{ section.settings.text }}</div>
             {%- if section.settings.link_label != blank -%}
@@ -36,9 +81,11 @@
   "settings": [
     { "type": "checkbox", "id": "background", "label": "Show tinted background", "default": true },
     { "type": "checkbox", "id": "anchor", "label": "Menu \"Guarantee\" links scroll here", "info": "Tick on one guarantee section only.", "default": false },
-    { "type": "image_picker", "id": "image", "label": "Badge image", "info": "About 250 × 270 px." },
-    { "type": "text", "id": "title", "label": "Heading", "default": "Fuller hair in 30 days or your money back" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night for 30 days. Still shedding, still no baby hairs along your part or hairline?<br>Tell us and we’ll refund every cent. No photos required, no awkward questions. Hair loss is personal, and so is our promise.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Badge image", "info": "About 250 × 270 px. Leave empty for the drawn badge: a solid seal in the button colour with the two texts below in white." },
+    { "type": "text", "id": "badge_center", "label": "Badge centre text", "default": "60-DAY" },
+    { "type": "text", "id": "badge_ring", "label": "Badge ring text", "default": "MONEY-BACK GUARANTEE" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Try it for 60 days, or your money back" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night. Not happy with what you see?<br>Email us within 60 days of delivery, with a photo from your first week and a recent one, and we’ll refund your serum. Hair loss is personal, and so is our promise.</p>" },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn More" },
     { "type": "url", "id": "link_url", "label": "Link", "info": "Use /#faq to scroll to the FAQ." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "TRY IT RISK-FREE" },

@@ -387,7 +387,7 @@
           "type": "badge",
           "settings": {
             "default_icon": "dollar",
-            "text": "<p>30-Day<br>Money-Back</p>"
+            "text": "<p>60-Day<br>Money-Back</p>"
           }
         },
         "badge_2": {

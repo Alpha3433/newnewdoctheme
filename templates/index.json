@@ -664,7 +664,7 @@
         "usp_2": {
           "type": "usp",
           "settings": {
-            "text": "<p>fuller hair in 30 days or your money back</p>",
+            "text": "<p>try it for 60 days or your money back</p>",
             "icon_fallback": "https://froyaorganics.com/cdn/shop/files/product_icon_2.svg"
           }
         },
@@ -739,7 +739,7 @@
         "toggle_sub": "No contracts. Cancel with ease.",
         "benefit_1": "<strong>Free Insured Shipping</strong> Every Order",
         "benefit_2": "<strong>{percent}% Off</strong> Every Order",
-        "benefit_3": "30-Day <strong>Money-Back Guarantee</strong>",
+        "benefit_3": "60-Day <strong>Money-Back Guarantee</strong>",
         "benefit_4": "<strong>Skip</strong>, <strong>Pause</strong> or <strong>Cancel</strong> Anytime",
         "benefit_5": "Consistency Is <strong>What Regrows Hair</strong>",
         "benefit_6": "<strong>Never Miss</strong> a Night of Regrowth",
@@ -773,7 +773,7 @@
         "image_position": "right",
         "subtitle": "The Story Behind Elaren",
         "title": "Why We Started Elaren",
-        "text": "<p><strong>If you’ve tried everything, we understand.<br/>We have too.<br/><br/></strong>Thickening shampoos, biotin gummies, rosemary oil from the internet, a doctor who shrugged and said “it’s just your age”...<strong> only to find more hair in the shower drain, a wider part in every photo, and one more bottle on the shelf that didn’t work.</strong></p><p>Hair loss isn’t just about hair. It changes how you feel walking into a room, how you look in photos, and how you see yourself in the mirror every morning.</p><p><strong>That’s why we created Elaren.<br/></strong>Our founder started losing her hair at 31 and went to the clinical research instead of the marketing. Pumpkin seed oil kept coming up as a natural DHT blocker. When her own crown thinning started improving on that routine, we realised how many women were quietly going through the same thing, and how little had ever been made for them.</p><p><strong>So we built the regrowth oil we wished existed: cold-pressed pumpkin seed oil, powered by a Caffeine Complex, made for a woman’s scalp and a woman’s hair loss. </strong>No prescriptions. No side effects. No $3,000 clinic visits. And 10% of every purchase goes to hair-loss research.</p><p><strong>We don’t expect you to take our word for it. That’s why every bottle comes with a </strong>30-day money-back guarantee.<strong><br/>If you don’t see a difference, just let us know. No hassle, no awkward questions.</strong></p><p>If you’re ready to finally see a change, take a photo of your part today. In a few months you might be sending it to us with the message we hear most: “I can’t believe I didn’t start sooner.”</p>"
+        "text": "<p><strong>If you’ve tried everything, we understand.<br/>We have too.<br/><br/></strong>Thickening shampoos, biotin gummies, rosemary oil from the internet, a doctor who shrugged and said “it’s just your age”...<strong> only to find more hair in the shower drain, a wider part in every photo, and one more bottle on the shelf that didn’t work.</strong></p><p>Hair loss isn’t just about hair. It changes how you feel walking into a room, how you look in photos, and how you see yourself in the mirror every morning.</p><p><strong>That’s why we created Elaren.<br/></strong>Our founder started losing her hair at 31 and went to the clinical research instead of the marketing. Pumpkin seed oil kept coming up as a natural DHT blocker. When her own crown thinning started improving on that routine, we realised how many women were quietly going through the same thing, and how little had ever been made for them.</p><p><strong>So we built the regrowth oil we wished existed: cold-pressed pumpkin seed oil, powered by a Caffeine Complex, made for a woman’s scalp and a woman’s hair loss. </strong>No prescriptions. No side effects. No $3,000 clinic visits. And 10% of every purchase goes to hair-loss research.</p><p><strong>We don’t expect you to take our word for it. That’s why your first order comes with a </strong>60-day money-back guarantee.<strong><br/>If you don’t see a difference, just let us know. No hassle, no awkward questions.</strong></p><p>If you’re ready to finally see a change, take a photo of your part today. In a few months you might be sending it to us with the message we hear most: “I can’t believe I didn’t start sooner.”</p>"
       }
     },
     "arctic-plants": {
@@ -893,13 +893,14 @@
       "settings": {
         "background": true,
         "anchor": true,
-        "image": "shopify://shop_images/hf_20260915_124844_5df67bf1-e85f-44b6-8421-9d2ed47ced81.png",
-        "title": "Fuller hair in 30 days or your money back",
-        "text": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night for 30 nights. Not happy with what you see?<br/>Email us any time from your 30th night until 60 days after delivery, with a photo from your first week and a recent one, and we’ll refund your serum. Hair loss is personal, and so is our promise.</p>",
+        "title": "Try it for 60 days, or your money back",
+        "text": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night. Not happy with what you see?<br/>Email us within 60 days of delivery, with a photo from your first week and a recent one, and we’ll refund your serum. Hair loss is personal, and so is our promise.</p>",
         "link_label": "Learn More",
         "link_url": "/#faq",
         "button_label": "TRY IT RISK-FREE",
-        "button_url": ""
+        "button_url": "",
+        "badge_center": "60-DAY",
+        "badge_ring": "MONEY-BACK GUARANTEE"
       }
     },
     "video-reviews": {
@@ -1182,13 +1183,14 @@
       "settings": {
         "background": false,
         "anchor": false,
-        "image": "shopify://shop_images/hf_20260915_124844_5df67bf1-e85f-44b6-8421-9d2ed47ced81.png",
-        "title": "Fuller hair in 30 days or your money back",
-        "text": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night for 30 nights. Not happy with what you see?<br/>Email us any time from your 30th night until 60 days after delivery, with a photo from your first week and a recent one, and we’ll refund your serum. Hair loss is personal, and so is our promise.</p>",
+        "title": "Try it for 60 days, or your money back",
+        "text": "<p>Hair grows in cycles, so we ask for a little patience: use Elaren every night. Not happy with what you see?<br/>Email us within 60 days of delivery, with a photo from your first week and a recent one, and we’ll refund your serum. Hair loss is personal, and so is our promise.</p>",
         "link_label": "",
         "link_url": "/#faq",
         "button_label": "TRY IT RISK-FREE",
-        "button_url": ""
+        "button_url": "",
+        "badge_center": "60-DAY",
+        "badge_ring": "MONEY-BACK GUARANTEE"
       }
     },
     "faq": {
@@ -1232,8 +1234,8 @@
         "q_6": {
           "type": "question",
           "settings": {
-            "question": "How does the 30-day money-back guarantee work?",
-            "answer": "<p>Use it every night for 30 nights. Not happy with your results? Email <a href=\"mailto:support@shopelaren.com\">support@shopelaren.com</a> any time from your 30th night until 60 days after your order was delivered. Include your order number, a photo of your hair or scalp from your first 7 nights, a recent photo of the same area and a photo of your bottle(s). We’ll refund the bottle you’ve been using (you keep it), and any other bottles from that order can be sent back for a refund too. The guarantee covers your first order, one claim per customer, and Express Shipping fees aren’t refunded. The full details are in our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>"
+            "question": "How does the 60-day money-back guarantee work?",
+            "answer": "<p>Your first order is covered by our 60-day money-back guarantee, however many serums you ordered. Use the serum every night, and if you’re not happy with your results, email <a href=\"mailto:support@shopelaren.com\">support@shopelaren.com</a> within 60 days of your order being delivered.</p><p>Include your order number, a photo of your hair or scalp from your first 7 nights, a recent photo of the same area and a photo of your serum packaging. We refund the serums you used at the price you paid per serum and you keep them, and unopened serums from that order can be sent back for a refund too. One claim per customer, and Express Shipping fees aren’t refunded. The full details are in our <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>"
           }
         },
         "q_7": {

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "header": {
@@ -97,7 +106,7 @@
         "verdict": "The only serum on this list that pairs cold-pressed pumpkin seed oil with caffeine in a nightly leave-in made for women. <strong>If your hair is thinning, start here.</strong>",
         "button_label": "Shop now",
         "button_url": "https://shopelaren.com/",
-        "note": "30-day money-back guarantee"
+        "note": "60-day money-back guarantee"
       }
     },
     "ranking": {
@@ -517,7 +526,7 @@
         "text": "<p>If you’ve already tried a hair serum and it didn’t work, that’s not the idea failing you. It’s the formula. Most of what’s on this list treats pumpkin seed as a supporting ingredient behind water, alcohol or batana, sells the oil on its own, or rinses off before it has time to work.</p><p>Pumpkin seed oil is the right ingredient. It just needs to be cold-pressed, used as the base of the formula and paired with caffeine, in a serum light enough to use every night.</p><p><strong>Elaren is the only serum on this list built around that.</strong> Everything else is a general hair oil, a serum where pumpkin seed plays a supporting role, or missing something critical.</p><p>If thinning hair is what you’re trying to fix, this is where we’d start.</p>",
         "button_label": "Start today risk free",
         "button_url": "https://shopelaren.com/",
-        "note": "30-day money-back guarantee"
+        "note": "60-day money-back guarantee"
       }
     },
     "featured-product": {
@@ -704,7 +713,7 @@
         "usp_2": {
           "type": "usp",
           "settings": {
-            "text": "<p>fuller hair in 30 days or your money back</p>",
+            "text": "<p>try it for 60 days or your money back</p>",
             "icon_fallback": "https://froyaorganics.com/cdn/shop/files/product_icon_2.svg"
           }
         },
@@ -779,7 +788,7 @@
         "toggle_sub": "No contracts. Cancel with ease.",
         "benefit_1": "<strong>Free Insured Shipping</strong> Every Order",
         "benefit_2": "<strong>{percent}% Off</strong> Every Order",
-        "benefit_3": "30-Day <strong>Money-Back Guarantee</strong>",
+        "benefit_3": "60-Day <strong>Money-Back Guarantee</strong>",
         "benefit_4": "<strong>Skip</strong>, <strong>Pause</strong> or <strong>Cancel</strong> Anytime",
         "benefit_5": "Consistency Is <strong>What Regrows Hair</strong>",
         "benefit_6": "<strong>Never Miss</strong> a Night of Regrowth",
