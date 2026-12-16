@@ -472,9 +472,9 @@
 }
 .s-featured-product__thumbnails::-webkit-scrollbar { display: none; }
 .s-featured-product__thumbnail {
-  flex: 0 0 70px;
-  width: 70px;
-  height: 70px;
+  flex: 1 0 48px;
+  min-width: 0;
+  aspect-ratio: 1;
   border-radius: 8px;
   overflow: hidden;
   border: 2px solid transparent;
