@@ -567,23 +567,23 @@
         },
         "ingredient_1": {
           "type": "ingredient",
-          "settings": {"tag":"Energises the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/s1.svg?v=1734379965","title":"Caffeine","text":"Helps energise the scalp."}
+          "settings": {"tag":"Energises the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/s1.svg?v=1734379965","title":"Caffeine","text":"Caffeine helps energise the scalp. Use the applicator to apply the serum directly to your roots, then gently massage it in."}
         },
         "ingredient_2": {
           "type": "ingredient",
-          "settings": {"tag":"Nourishes hair","icon_fallback":"https://froyaorganics.com/cdn/shop/files/sunflower.png?v=1755540611","title":"Pumpkin Seed Oil","text":"Softens and nourishes hair."}
+          "settings": {"tag":"Nourishes hair","icon_fallback":"https://froyaorganics.com/cdn/shop/files/sunflower.png?v=1755540611","title":"Pumpkin Seed Oil","text":"Rich in fatty acids, pumpkin seed oil helps condition dry strands, leaving hair feeling softer and smoother to the touch."}
         },
         "ingredient_3": {
           "type": "ingredient",
-          "settings": {"tag":"Moisture retention","icon_fallback":"https://froyaorganics.com/cdn/shop/files/beeswax.svg?v=1734705438","title":"Dexpanthenol (Pro-Vitamin B5)","text":"Helps hair retain moisture."}
+          "settings": {"tag":"Moisture retention","icon_fallback":"https://froyaorganics.com/cdn/shop/files/beeswax.svg?v=1734705438","title":"Dexpanthenol (Pro-Vitamin B5)","text":"Pro-vitamin B5 helps hair attract and hold onto moisture, so dry strands feel softer and are easier to manage."}
         },
         "ingredient_4": {
           "type": "ingredient",
-          "settings": {"tag":"Exfoliates the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/calendula.svg?v=1734705438","title":"Salicylic Acid","text":"Gently exfoliates the scalp."}
+          "settings": {"tag":"Exfoliates the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/calendula.svg?v=1734705438","title":"Salicylic Acid","text":"Gently exfoliates the scalp by loosening dead skin cells and helping to clear away build-up around the roots."}
         },
         "ingredient_5": {
           "type": "ingredient",
-          "settings": {"tag":"Cooling sensation","icon_fallback":"https://froyaorganics.com/cdn/shop/files/arnica.svg?v=1734966132","title":"L-Menthol","text":"Leaves the scalp feeling cool."}
+          "settings": {"tag":"Cooling sensation","icon_fallback":"https://froyaorganics.com/cdn/shop/files/arnica.svg?v=1734966132","title":"L-Menthol","text":"L-Menthol gives the serum its cooling sensation, leaving your scalp feeling refreshed as you massage it in."}
         },
         "tag_1": {
           "type": "tag",
