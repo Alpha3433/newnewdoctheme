@@ -505,95 +505,68 @@
 
 /* Serum ingredient dialog */
 .elaren-formula {
-  width: min(780px, calc(100% - 32px));
+  width: min(840px, 94vw);
   max-width: none;
-  max-height: calc(100vh - 40px);
-  max-height: calc(100dvh - 40px);
-  position: fixed;
-  inset: 0;
+  max-height: 90dvh;
   margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 20px;
+  padding: 48px 56px 40px 40px;
+  border: none;
+  border-radius: 16px;
   background: #fff;
   color: var(--brand-ink);
   font-family: var(--font-sans);
-  box-shadow: 0 14px 70px rgb(32 22 14 / 18%);
   overflow: auto;
   overscroll-behavior: contain;
 }
 .elaren-formula:not([open]) { display: none; }
-.elaren-formula::backdrop { background: rgb(32 26 21 / 48%); }
-.elaren-formula__inner { padding: 0 32px 24px; }
-.elaren-formula__head {
-  display: flex;
+.elaren-formula::backdrop { background: rgb(0 0 0 / 48%); }
+.s-main-product__modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #fff;
-  padding: 20px 0 16px;
-  border-bottom: 1px solid var(--brand-line);
-}
-.elaren-formula__head h2 { margin: 0; font: 400 28px/1.24 var(--font-serif); letter-spacing: -.035em; }
-.elaren-formula__close {
-  display: grid;
-  place-items: center;
-  flex: 0 0 44px;
-  height: 44px;
+  justify-content: center;
   border-radius: 50%;
   background: var(--brand-cream);
-  color: var(--brand-ink);
 }
-.elaren-formula__close:hover { background: #f5eade; }
-.elaren-formula__list { list-style: none; margin: 0; padding: 0; }
-.elaren-formula__row {
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.13fr);
+.s-main-product__modal-close svg { width: 14px; height: 14px; }
+.product-ingredients__list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.product-ingredients__item { display: flex; gap: 14px; align-items: flex-start; }
+.product-ingredients__media { flex: 0 0 72px; }
+.product-ingredients__icon { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--brand-cream); }
+.product-ingredients__body { display: flex; flex-direction: column; gap: 4px; }
+.product-ingredients__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+}
+.product-ingredients__title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.product-ingredients__text { font-size: 13px; line-height: 1.5; color: #3b3b3b; }
+.product-content__tags-button-wrapper { margin-top: 8px; }
+.product-content__tags-button {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  text-align: start;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 4px;
+  background: var(--brand-ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.elaren-formula__row + .elaren-formula__row { border-top: 1px solid #eee9e4; }
-.elaren-formula__icon {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #e9f2fa;
-  color: #376487;
-}
-.elaren-formula__icon--coffee { background: #f5eae1; color: #7a4934; }
-.elaren-formula__icon--pumpkin { background: #ffebda; color: #a6440a; }
-.elaren-formula__icon--exfoliate { background: #f6edf2; color: #91506c; }
-.elaren-formula__icon--mint { background: #e9f3e6; color: #436e3b; }
-.elaren-formula__icon img { width: 100%; height: 100%; object-fit: cover; }
-.elaren-formula__row h3 { margin: 0; font: 700 16px/1.3 var(--font-sans); letter-spacing: -.012em; }
-.elaren-formula__row p { margin: 0; color: #463f39; font-size: 15px; line-height: 1.4; }
-.elaren-formula__note {
-  margin: 6px 0 0;
-  padding: 13px 16px;
-  border-radius: 12px;
-  background: var(--brand-cream);
-  color: #554b43;
-  font-size: 14px;
-  line-height: 1.45;
-}
-@media (max-width: 680px) {
-  .elaren-formula { width: calc(100% - 24px); max-height: calc(100dvh - 24px); border-radius: 16px; }
-  .elaren-formula__inner { padding: 0 16px 16px; }
-  .elaren-formula__head { padding: 10px 0; }
-  .elaren-formula__head h2 { font-size: clamp(20px, 5.5vw, 24px); }
-  .elaren-formula__row { grid-template-columns: 40px 1fr; gap: 3px 12px; padding: 12px 0; }
-  .elaren-formula__icon { grid-row: span 2; }
-  .elaren-formula__icon svg { width: 24px; height: 24px; }
-  .elaren-formula__row h3 { font-size: 15px; }
-  .elaren-formula__row p { font-size: 14px; }
-  .elaren-formula__note { padding: 12px; font-size: 13px; }
+.elaren-formula .product-ingredients__list { margin: 0; padding: 0; }
+.elaren-formula .product-content__tags-button-wrapper { align-self: center; margin: 0; }
+@media (max-width: 749px) {
+  .elaren-formula { width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; padding: 60px 20px 32px; }
+  .product-ingredients__list { grid-template-columns: 1fr; }
 }
 body.modal-open { overflow: hidden; }
 

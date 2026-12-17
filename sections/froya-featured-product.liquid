@@ -342,46 +342,27 @@
         {%- if ingredients.size > 0 -%}
         <button aria-controls="ingredients-modal" aria-haspopup="dialog" class="s-main-product__view-ingredients js-view-ingredients" type="button">{{ section.settings.ingredients_button }}</button>
 
-        <dialog class="elaren-formula" id="ingredients-modal" aria-labelledby="elaren-formula-title">
-          <div class="elaren-formula__inner">
-            <header class="elaren-formula__head">
-              <h2 id="elaren-formula-title">{{ section.settings.ingredients_title | escape }}</h2>
-              <button class="elaren-formula__close" type="button" aria-label="{{ section.settings.ingredients_close | escape }}" autofocus>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
-              </button>
-            </header>
-            <ul class="elaren-formula__list" role="list">
-              {%- for block in ingredients -%}
-                <li class="elaren-formula__row" {{ block.shopify_attributes }}>
-                  <span class="elaren-formula__icon elaren-formula__icon--{{ block.settings.symbol }}" aria-hidden="true">
-                    {%- if block.settings.icon != blank -%}
-                      {{ block.settings.icon | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
-                    {%- else -%}
-                      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        {%- case block.settings.symbol -%}
-                          {%- when 'coffee' -%}
-                            <ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(41 16 16)"/><path d="M24 6.5c-10 2-5 17-16 19"/>
-                          {%- when 'pumpkin' -%}
-                            <path d="M16 10c-2-4 0-6 3-7M16 10C9 6 3 10 3 18s7 11 13 9c6 2 13-1 13-9s-6-12-13-8Z"/><path d="M16 10c-8 1-9 16 0 17 9-1 8-16 0-17Zm0 1v15"/>
-                          {%- when 'exfoliate' -%}
-                            <path d="M3 20c8-7 18 6 26-2M3 26c8-7 18 6 26-2M19 3c0 5-2 7-6 7 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-7ZM7 7v6m-3-3h6"/>
-                          {%- when 'mint' -%}
-                            <path d="M7 24C4 9 15 7 27 5c0 12-5 23-20 19ZM4 28 21 11m-9 9v-6m4 2h6"/>
-                          {%- else -%}
-                            <path d="M16 3c-3 6-10 12-10 17a10 10 0 0 0 20 0c0-5-7-11-10-17Z"/><path d="M10 20q0 4 4 5"/>
-                        {%- endcase -%}
-                      </svg>
-                    {%- endif -%}
-                  </span>
-                  <h3>{{ block.settings.title | escape }}</h3>
-                  <p>{{ block.settings.text | escape }}</p>
-                </li>
-              {%- endfor -%}
-            </ul>
-            {%- if section.settings.oil_note != blank -%}
-              <p class="elaren-formula__note">{{ section.settings.oil_note | escape }}</p>
-            {%- endif -%}
-          </div>
+        <dialog class="elaren-formula" id="ingredients-modal" aria-label="{{ section.settings.ingredients_title | escape }}">
+            <button aria-label="{{ 'products.product.close_ingredients' | t }}" autofocus class="elaren-formula__close s-main-product__modal-close" type="button">
+              <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </button>
+                <ul class="product-ingredients__list" role="list">
+                  {%- for block in ingredients -%}
+                    <li class="product-ingredients__item" role="listitem" {{ block.shopify_attributes }}>
+                      <div class="product-ingredients__media">
+                        {%- render 'froya-image', image: block.settings.icon, fallback: block.settings.icon_fallback, alt: block.settings.title, class: 'product-ingredients__icon', width: 240, height: 240 -%}
+                      </div>
+                      <div class="product-ingredients__body">
+                        {%- if block.settings.tag != blank -%}<span class="product-ingredients__tag">{{ block.settings.tag }}</span>{%- endif -%}
+                        <h3 class="product-ingredients__title">{{ block.settings.title }}</h3>
+                        <div class="product-ingredients__text"><span class="metafield-multi_line_text_field">{{ block.settings.text }}</span></div>
+                      </div>
+                    </li>
+                  {%- endfor -%}
+                  <li class="product-content__tags-button-wrapper" role="presentation">
+                    <button class="product-content__tags-button elaren-formula__close" type="button">{{ section.settings.ingredients_close | escape }}</button>
+                  </li>
+                </ul>
         </dialog>
         {%- endif -%}
       </div>
@@ -749,7 +730,6 @@
     { "type": "text", "id": "ingredients_button", "label": "Open button label", "default": "View Ingredients" },
     { "type": "text", "id": "ingredients_title", "label": "Modal heading", "default": "5 key ingredients" },
     { "type": "text", "id": "ingredients_close", "label": "Close button label", "default": "Close" },
-    { "type": "textarea", "id": "oil_note", "label": "Supporting ingredient note" },
     { "type": "header", "content": "Bundles" },
     { "type": "text", "id": "bundle_title", "label": "Bundle heading", "default": "Choose your bundle", "info": "Add \"Bundle tier\" blocks below, one per card. The tiers themselves (paid and free bottles, discount, name, supply line) are set once in Theme settings → Bundle tiers, which the cart drawer reads too. Every bottle is added to cart; the theme only displays the price, so the matching quantity break or Buy X Get Y discount must exist in Kaching Bundles or Shopify Discounts for checkout to charge the same amount." },
     { "type": "select", "id": "price_style", "label": "Tier price shown on each card", "options": [ { "value": "unit", "label": "Price per bottle, total underneath" }, { "value": "total", "label": "Bundle total with the regular price struck through" } ], "default": "unit" },
@@ -815,13 +795,8 @@
       "name": "Ingredient (modal)",
       "settings": [
         { "type": "image_picker", "id": "icon", "label": "Icon", "info": "Square, about 240 × 240 px." },
-        { "type": "select", "id": "symbol", "label": "Illustration", "default": "drop", "options": [
-          { "value": "coffee", "label": "Coffee bean" },
-          { "value": "pumpkin", "label": "Pumpkin" },
-          { "value": "drop", "label": "Water drop" },
-          { "value": "exfoliate", "label": "Exfoliation" },
-          { "value": "mint", "label": "Mint leaf" }
-        ] },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "text", "id": "icon_fallback", "label": "Fallback icon URL" },
         { "type": "text", "id": "title", "label": "Ingredient" },
         { "type": "textarea", "id": "text", "label": "Benefit" }
       ]

@@ -518,23 +518,23 @@
         },
         "ingredient_1": {
           "type": "ingredient",
-          "settings": {"symbol":"coffee","title":"Caffeine","text":"Helps energise the scalp."}
+          "settings": {"tag":"Energises the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/s1.svg?v=1734379965","title":"Caffeine","text":"Helps energise the scalp."}
         },
         "ingredient_2": {
           "type": "ingredient",
-          "settings": {"symbol":"pumpkin","title":"Pumpkin Seed Oil","text":"Softens and nourishes hair."}
+          "settings": {"tag":"Nourishes hair","icon_fallback":"https://froyaorganics.com/cdn/shop/files/sunflower.png?v=1755540611","title":"Pumpkin Seed Oil","text":"Softens and nourishes hair."}
         },
         "ingredient_3": {
           "type": "ingredient",
-          "settings": {"symbol":"drop","title":"Dexpanthenol (Pro-Vitamin B5)","text":"Helps hair retain moisture."}
+          "settings": {"tag":"Moisture retention","icon_fallback":"https://froyaorganics.com/cdn/shop/files/beeswax.svg?v=1734705438","title":"Dexpanthenol (Pro-Vitamin B5)","text":"Helps hair retain moisture."}
         },
         "ingredient_4": {
           "type": "ingredient",
-          "settings": {"symbol":"exfoliate","title":"Salicylic Acid","text":"Gently exfoliates the scalp."}
+          "settings": {"tag":"Exfoliates the scalp","icon_fallback":"https://froyaorganics.com/cdn/shop/files/calendula.svg?v=1734705438","title":"Salicylic Acid","text":"Gently exfoliates the scalp."}
         },
         "ingredient_5": {
           "type": "ingredient",
-          "settings": {"symbol":"mint","title":"L-Menthol","text":"Leaves the scalp feeling cool."}
+          "settings": {"tag":"Cooling sensation","icon_fallback":"https://froyaorganics.com/cdn/shop/files/arnica.svg?v=1734966132","title":"L-Menthol","text":"Leaves the scalp feeling cool."}
         },
         "tag_1": {
           "type": "tag",
@@ -639,7 +639,6 @@
         "ingredients_button": "View Ingredients",
         "ingredients_title": "5 key ingredients",
         "ingredients_close": "Close",
-        "oil_note": "Pumpkin seed oil naturally contains phytosterols, vitamin E and omega-6 and omega-9 fatty acids.",
         "bundle_title": "Choose your bundle",
         "price_style": "unit",
         "compare_basis": "price",
