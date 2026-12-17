@@ -1357,14 +1357,7 @@
     if (!modal || !once(modal, 'init')) return;
     // Hoist out of the sticky gallery column so no ancestor stacking context can paint over it.
     document.body.appendChild(modal);
-    var setModal = function (open) {
-      if (open) { modal.removeAttribute('hidden'); modal.setAttribute('open', ''); }
-      else { modal.removeAttribute('open'); modal.setAttribute('hidden', ''); }
-      document.body.classList.toggle('modal-open', open);
-    };
-    // Openers can live in other sections too (e.g. the "Learn more" link under the ingredient legend),
-    // so clicks are delegated from the document; an opener that is a link falls through to its href
-    // when the modal is not on the page.
+    // Both the gallery and ingredient section can open this dialog.
     if (!document.body.hasAttribute('data-ingredients-openers')) {
       document.body.setAttribute('data-ingredients-openers', '');
       document.addEventListener('click', function (e) {
@@ -1373,14 +1366,16 @@
         if (!current) return;
         e.preventDefault();
         e.stopPropagation();
-        current.removeAttribute('hidden'); current.setAttribute('open', '');
+        if (!current.open) current.showModal();
         document.body.classList.add('modal-open');
       }, true);
     }
-    $$('.s-main-product__modal-close, .js-close-ingredients-modal, .s-main-product__modal-overlay', modal).forEach(function (b) {
-      b.addEventListener('click', function () { setModal(false); });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('.elaren-formula__close')) modal.close();
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setModal(false); });
+    modal.addEventListener('close', function () {
+      document.body.classList.remove('modal-open');
+    });
     modal.setAttribute('data-for-section', (root.getAttribute && root.getAttribute('data-section-id')) || '');
   }
 

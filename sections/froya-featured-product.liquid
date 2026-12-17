@@ -8,8 +8,6 @@
 {%- liquid
   assign product = section.settings.product
   assign ingredients = section.blocks | where: 'type', 'ingredient'
-  assign legend = section.blocks | where: 'type', 'legend'
-  assign actives = section.blocks | where: 'type', 'active'
   assign tags = section.blocks | where: 'type', 'tag'
   assign usps = section.blocks | where: 'type', 'usp'
   assign bundles = section.blocks | where: 'type', 'bundle'
@@ -344,75 +342,47 @@
         {%- if ingredients.size > 0 -%}
         <button aria-controls="ingredients-modal" aria-haspopup="dialog" class="s-main-product__view-ingredients js-view-ingredients" type="button">{{ section.settings.ingredients_button }}</button>
 
-        <div aria-labelledby="ingredients-modal-title" aria-modal="true" class="s-main-product__modal" hidden id="ingredients-modal" role="dialog">
-          <div class="s-main-product__modal-overlay"></div>
-          <div class="s-main-product__modal-container">
-            <button aria-label="{{ 'products.product.close_ingredients' | t }}" class="s-main-product__modal-close" type="button">
-              <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
-            </button>
-            <div class="s-main-product__modal-wrapper">
-              <div class="s-main-product__modal-ingredients product-ingredients">
-                <div class="s-main-product__modal-content-title section-title" id="ingredients-modal-title"><p></p><p>{{ section.settings.ingredients_title }}</p><p></p></div>
-                <ul class="product-ingredients__list" role="list">
-                  {%- for block in ingredients -%}
-                    <li class="product-ingredients__item" role="listitem" {{ block.shopify_attributes }}>
-                      <div class="product-ingredients__media">
-                        {%- render 'froya-image', image: block.settings.icon, fallback: block.settings.icon_fallback, alt: block.settings.title, class: 'product-ingredients__icon', width: 240, height: 240 -%}
-                      </div>
-                      <div class="product-ingredients__body">
-                        {%- if block.settings.tag != blank -%}<span class="product-ingredients__tag">{{ block.settings.tag }}</span>{%- endif -%}
-                        <h3 class="product-ingredients__title">{{ block.settings.title }}</h3>
-                        <div class="product-ingredients__text"><span class="metafield-multi_line_text_field">{{ block.settings.text }}</span></div>
-                      </div>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-              {%- capture badge_row -%}
-                <div class="product-content__tags-items">
-                  {%- for i in (1..4) -%}
-                    {%- assign key = 'badge_' | append: i -%}
-                    {%- if section.settings[key] != blank -%}
-                    <div class="product-content__tags-item">
-                      <svg fill="none" height="26" viewBox="0 0 26 26" width="26" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="11.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 13.5l3.2 3.2L18 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
-                      <p> {{ section.settings[key] }}</p>
-                    </div>
+        <dialog class="elaren-formula" id="ingredients-modal" aria-labelledby="ingredients-modal-title">
+          <div class="elaren-formula__inner">
+            <header class="elaren-formula__head">
+              <h2 id="ingredients-modal-title">{{ section.settings.ingredients_title | escape }}</h2>
+              <button class="elaren-formula__close" type="button" aria-label="{{ section.settings.ingredients_close | escape }}" autofocus>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+              </button>
+            </header>
+            <ul class="elaren-formula__list" role="list">
+              {%- for block in ingredients -%}
+                <li class="elaren-formula__row" {{ block.shopify_attributes }}>
+                  <span class="elaren-formula__icon elaren-formula__icon--{{ block.settings.symbol }}" aria-hidden="true">
+                    {%- if block.settings.icon != blank -%}
+                      {{ block.settings.icon | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
+                    {%- else -%}
+                      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        {%- case block.settings.symbol -%}
+                          {%- when 'coffee' -%}
+                            <ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(41 16 16)"/><path d="M24 6.5c-10 2-5 17-16 19"/>
+                          {%- when 'pumpkin' -%}
+                            <path d="M16 10c-2-4 0-6 3-7M16 10C9 6 3 10 3 18s7 11 13 9c6 2 13-1 13-9s-6-12-13-8Z"/><path d="M16 10c-8 1-9 16 0 17 9-1 8-16 0-17Zm0 1v15"/>
+                          {%- when 'exfoliate' -%}
+                            <path d="M3 20c8-7 18 6 26-2M3 26c8-7 18 6 26-2M19 3c0 5-2 7-6 7 4 0 6 2 6 6 0-4 2-6 6-6-4 0-6-2-6-7ZM7 7v6m-3-3h6"/>
+                          {%- when 'mint' -%}
+                            <path d="M7 24C4 9 15 7 27 5c0 12-5 23-20 19ZM4 28 21 11m-9 9v-6m4 2h6"/>
+                          {%- else -%}
+                            <path d="M16 3c-3 6-10 12-10 17a10 10 0 0 0 20 0c0-5-7-11-10-17Z"/><path d="M10 20q0 4 4 5"/>
+                        {%- endcase -%}
+                      </svg>
                     {%- endif -%}
-                  {%- endfor -%}
-                </div>
-              {%- endcapture -%}
-              <div class="product-content__tags tags-mobile">{{ badge_row }}</div>
-              <div class="product-content__info">
-                <div class="product-content__info-content">
-                  <div class="product-content__info-content-text">
-                    <div class="s-main-product__info-content-text-faq">
-                      <div>
-                        <div>
-                          {%- if legend.size > 0 -%}
-                          <h3 class="product-content__info-content-text-faq-title">{{ section.settings.legend_title }}</h3>
-                          {%- for block in legend -%}
-                            <div {{ block.shopify_attributes }}><svg fill="none" height="7" viewBox="0 0 14 14" width="7" xmlns="http://www.w3.org/2000/svg"><circle cx="7.47363" cy="7.33203" fill="{{ block.settings.color }}" r="6.5"></circle></svg><span>{{ block.settings.label }}</span></div>
-                          {%- endfor -%}
-                          {%- endif -%}
-                          {%- if actives.size > 0 -%}
-                          <h3 class="product-content__info-content-text-faq-title">{{ section.settings.actives_title }}</h3>
-                          {%- for block in actives -%}
-                            <div {{ block.shopify_attributes }}><svg fill="none" height="7" viewBox="0 0 14 14" width="7" xmlns="http://www.w3.org/2000/svg"><circle cx="7.47363" cy="7.33203" fill="{{ block.settings.color }}" r="6.5"></circle></svg><span>{{ block.settings.label }}</span></div>
-                          {%- endfor -%}
-                          {%- endif -%}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="product-content__tags-button-wrapper">
-                    <button class="product-content__tags-button js-close-ingredients-modal" type="button"><p> {{ section.settings.ingredients_close }} </p></button>
-                  </div>
-                </div>
-              </div>
-            </div>
+                  </span>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  <p>{{ block.settings.text | escape }}</p>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if section.settings.oil_note != blank -%}
+              <p class="elaren-formula__note">{{ section.settings.oil_note | escape }}</p>
+            {%- endif -%}
           </div>
-        </div>
-        <div class="product-content__tags tags-desktop">{{ badge_row }}</div>
+        </dialog>
         {%- endif -%}
       </div>
 
@@ -777,14 +747,9 @@
     { "type": "richtext", "id": "includes", "label": "What you get", "default": "<p>What you get (30-day supply):<br>· Pumpkin Seed Regrowth Oil with Caffeine Complex<br>· Precision applicator for scalp-only, no-waste application<br>· Scalp massager to boost circulation at the root<br>· Free insured shipping and a 30-day money-back guarantee</p>" },
     { "type": "header", "content": "Ingredients modal" },
     { "type": "text", "id": "ingredients_button", "label": "Open button label", "default": "View Ingredients" },
-    { "type": "text", "id": "ingredients_title", "label": "Modal heading", "default": "6 Key Actives, Chosen to Work Together" },
+    { "type": "text", "id": "ingredients_title", "label": "Modal heading", "default": "5 key ingredients" },
     { "type": "text", "id": "ingredients_close", "label": "Close button label", "default": "Close" },
-    { "type": "text", "id": "badge_1", "label": "Badge 1", "default": "0 minoxidil" },
-    { "type": "text", "id": "badge_2", "label": "Badge 2", "default": "0 hormones" },
-    { "type": "text", "id": "badge_3", "label": "Badge 3", "default": "100% natural" },
-    { "type": "text", "id": "badge_4", "label": "Badge 4", "default": "3rd party tested" },
-    { "type": "text", "id": "legend_title", "label": "Legend heading", "default": "INGREDIENT LEVELS" },
-    { "type": "text", "id": "actives_title", "label": "Actives heading", "default": "KEY ACTIVES – PUMPKIN SEED REGROWTH OIL" },
+    { "type": "textarea", "id": "oil_note", "label": "Supporting ingredient note" },
     { "type": "header", "content": "Bundles" },
     { "type": "text", "id": "bundle_title", "label": "Bundle heading", "default": "Choose your bundle", "info": "Add \"Bundle tier\" blocks below, one per card. The tiers themselves (paid and free bottles, discount, name, supply line) are set once in Theme settings → Bundle tiers, which the cart drawer reads too. Every bottle is added to cart; the theme only displays the price, so the matching quantity break or Buy X Get Y discount must exist in Kaching Bundles or Shopify Discounts for checkout to charge the same amount." },
     { "type": "select", "id": "price_style", "label": "Tier price shown on each card", "options": [ { "value": "unit", "label": "Price per bottle, total underneath" }, { "value": "total", "label": "Bundle total with the regular price struck through" } ], "default": "unit" },
@@ -850,26 +815,15 @@
       "name": "Ingredient (modal)",
       "settings": [
         { "type": "image_picker", "id": "icon", "label": "Icon", "info": "Square, about 240 × 240 px." },
-        { "type": "text", "id": "tag", "label": "Tag", "default": "Blocks DHT" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Pumpkin seed phytosterols" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Beta-sitosterol and delta-7-sterine, the plant sterols in pumpkin seed oil, help inhibit 5-alpha-reductase so less testosterone becomes follicle-shrinking DHT." },
-        { "type": "text", "id": "icon_fallback", "label": "Fallback icon URL", "info": "Used only until an icon is uploaded." }
-      ]
-    },
-    {
-      "type": "legend",
-      "name": "Legend row (modal)",
-      "settings": [
-        { "type": "color", "id": "color", "label": "Dot colour", "default": "#4A90E2" },
-        { "type": "text", "id": "label", "label": "Label", "default": "CAFFEINE COMPLEX" }
-      ]
-    },
-    {
-      "type": "active",
-      "name": "Key active (modal)",
-      "settings": [
-        { "type": "color", "id": "color", "label": "Dot colour", "default": "#5A9512" },
-        { "type": "text", "id": "label", "label": "Label", "default": "COLD-PRESSED CUCURBITA PEPO (PUMPKIN) SEED OIL" }
+        { "type": "select", "id": "symbol", "label": "Illustration", "default": "drop", "options": [
+          { "value": "coffee", "label": "Coffee bean" },
+          { "value": "pumpkin", "label": "Pumpkin" },
+          { "value": "drop", "label": "Water drop" },
+          { "value": "exfoliate", "label": "Exfoliation" },
+          { "value": "mint", "label": "Mint leaf" }
+        ] },
+        { "type": "text", "id": "title", "label": "Ingredient" },
+        { "type": "textarea", "id": "text", "label": "Benefit" }
       ]
     },
     {

@@ -567,99 +567,23 @@
         },
         "ingredient_1": {
           "type": "ingredient",
-          "settings": {
-            "tag": "Blocks DHT",
-            "title": "Pumpkin seed phytosterols",
-            "text": "Beta-sitosterol and delta-7-sterine, the plant sterols in pumpkin seed oil, help inhibit 5-alpha-reductase so less testosterone becomes follicle-shrinking DHT.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/s1.svg?v=1734379965"
-          }
+          "settings": {"symbol":"coffee","title":"Caffeine","text":"Helps energise the scalp."}
         },
         "ingredient_2": {
           "type": "ingredient",
-          "settings": {
-            "tag": "Wakes follicles",
-            "title": "Caffeine Complex",
-            "text": "Counteracts DHT’s effect on the follicle and helps extend the growth phase, so more of your hairs are growing and fewer are shedding.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/sunflower.png?v=1755540611"
-          }
+          "settings": {"symbol":"pumpkin","title":"Pumpkin Seed Oil","text":"Softens and nourishes hair."}
         },
         "ingredient_3": {
           "type": "ingredient",
-          "settings": {
-            "tag": "Feeds the root",
-            "title": "Omega-3, 6 & 9 fatty acids",
-            "text": "Linoleic, oleic and alpha-linolenic acids nourish the follicle, condition the scalp and reduce the dryness that leads to breakage.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/beeswax.svg?v=1734705438"
-          }
+          "settings": {"symbol":"drop","title":"Dexpanthenol (Pro-Vitamin B5)","text":"Helps hair retain moisture."}
         },
         "ingredient_4": {
           "type": "ingredient",
-          "settings": {
-            "tag": "Supports growth",
-            "title": "Zinc & magnesium",
-            "text": "Minerals naturally present in pumpkin seed oil that support keratin production and healthy follicle cycling.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/calendula.svg?v=1734705438"
-          }
+          "settings": {"symbol":"exfoliate","title":"Salicylic Acid","text":"Gently exfoliates the scalp."}
         },
         "ingredient_5": {
           "type": "ingredient",
-          "settings": {
-            "tag": "Protects the follicle",
-            "title": "Vitamin E (tocopherols)",
-            "text": "A powerful antioxidant that neutralises the oxidative stress linked to premature follicle ageing and thinning.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/arnica.svg?v=1734966132"
-          }
-        },
-        "ingredient_6": {
-          "type": "ingredient",
-          "settings": {
-            "tag": "Calms the scalp",
-            "title": "Carotenoids",
-            "text": "The pigments that give pumpkin seed oil its deep green-gold colour are anti-inflammatory, soothing the itchy, irritated scalp that so often comes with hair loss.",
-            "icon_fallback": "https://froyaorganics.com/cdn/shop/files/sea_buckthorn_smaller.svg?v=1755736503"
-          }
-        },
-        "legend_1": {
-          "type": "legend",
-          "settings": {
-            "color": "#4a90e2",
-            "label": "CAFFEINE COMPLEX"
-          }
-        },
-        "legend_2": {
-          "type": "legend",
-          "settings": {
-            "color": "#b8e77f",
-            "label": "NATURAL"
-          }
-        },
-        "legend_3": {
-          "type": "legend",
-          "settings": {
-            "color": "#5a9512",
-            "label": "COLD-PRESSED"
-          }
-        },
-        "active_1": {
-          "type": "active",
-          "settings": {
-            "color": "#5a9512",
-            "label": "COLD-PRESSED CUCURBITA PEPO (PUMPKIN) SEED OIL"
-          }
-        },
-        "active_2": {
-          "type": "active",
-          "settings": {
-            "color": "#4a90e2",
-            "label": "CAFFEINE COMPLEX"
-          }
-        },
-        "active_3": {
-          "type": "active",
-          "settings": {
-            "color": "#b8e77f",
-            "label": "NATURALLY OCCURRING PHYTOSTEROLS, ZINC, OMEGA-3/6/9 & VITAMIN E"
-          }
+          "settings": {"symbol":"mint","title":"L-Menthol","text":"Leaves the scalp feeling cool."}
         },
         "tag_1": {
           "type": "tag",
@@ -734,13 +658,6 @@
         "ingredient_3",
         "ingredient_4",
         "ingredient_5",
-        "ingredient_6",
-        "legend_1",
-        "legend_2",
-        "legend_3",
-        "active_1",
-        "active_2",
-        "active_3",
         "tag_1",
         "tag_2",
         "tag_3",
@@ -769,14 +686,9 @@
         "ships_free_text": "THIS ORDER SHIPS FREE",
         "includes": "",
         "ingredients_button": "View Ingredients",
-        "ingredients_title": "6 Key Actives, Chosen to Work Together",
+        "ingredients_title": "5 key ingredients",
         "ingredients_close": "Close",
-        "badge_1": "0 minoxidil",
-        "badge_2": "0 hormones",
-        "badge_3": "100% natural",
-        "badge_4": "3rd party tested",
-        "legend_title": "INGREDIENT LEVELS",
-        "actives_title": "KEY ACTIVES – PUMPKIN SEED REGROWTH OIL",
+        "oil_note": "Pumpkin seed oil naturally contains phytosterols, vitamin E and omega-6 and omega-9 fatty acids.",
         "bundle_title": "Choose your bundle",
         "price_style": "unit",
         "compare_basis": "price",
